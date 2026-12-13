@@ -1,6 +1,4 @@
-# List of secret words
-WORDS = ["python", "git", "github", "snowman", "meltdown"]
-
+from game_logic import play_game
 
 
 if __name__ == "__main__":
