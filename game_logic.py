@@ -47,10 +47,12 @@ def play_game():
 
         guess = get_guess()
         print("You guessed:", guess)
-        if guess in secret_word:
-            guessed_letters.append(guess)
-        else:
+        if guess in guessed_letters:
+            print("You already guessed this letter!")
+            continue
+        if guess not in secret_word:
             mistakes += 1
+        guessed_letters.append(guess)
 
         all_guessed = True
         for letter in secret_word:
