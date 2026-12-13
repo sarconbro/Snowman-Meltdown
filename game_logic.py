@@ -14,6 +14,14 @@ def get_random_word():
     return WORDS[random.randint(0, len(WORDS) - 1)]
 
 
+def get_guess():
+    while True:
+        guess = input('Guess a letter: ').lower()
+        if len(guess) ==1 and guess.isalpha():
+            return guess
+        print('You can only guess one letter per round!')     # Hinweis, was erlaubt ist
+
+
 def display_game_state(mistakes, secret_word, guessed_letters):
     # Display the snowman stage for the current number of mistakes.
     print(STAGES[mistakes])
@@ -37,7 +45,7 @@ def play_game():
     while True:
         display_game_state(mistakes, secret_word, guessed_letters)
 
-        guess = input("Guess a letter: ").lower()
+        guess = get_guess()
         print("You guessed:", guess)
         if guess in secret_word:
             guessed_letters.append(guess)
